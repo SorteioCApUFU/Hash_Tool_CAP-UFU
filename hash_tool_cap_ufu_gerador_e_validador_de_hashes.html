@@ -1,0 +1,1318 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Hash Tool CAP/UFU — Verificação de Integridade MD5</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'system-ui', '-apple-system', 'sans-serif'],
+            mono: ['JetBrains Mono', 'Consolas', 'monospace'],
+          },
+          colors: {
+            fluent: {
+              bgDark: '#0f172a',
+              cardDark: '#1e293b',
+              surfaceDark: '#273549',
+              borderDark: '#334155',
+              accent: '#132968',
+              accentHover: '#1e3a8a',
+              accentLight: '#60a5fa',
+            },
+            cap: {
+              navy: '#132968',
+              navyDark: '#0b1942',
+              gold: '#e8a317',
+              cream: '#fdf6e7',
+            }
+          }
+        }
+      }
+    };
+  </script>
+</head>
+<body class="bg-slate-100 text-slate-900 dark:bg-fluent-bgDark dark:text-slate-100 font-sans min-h-screen flex flex-col transition-colors duration-200 selection:bg-amber-400/30">
+
+  <!-- Cabeçalho Institucional CAP/UFU -->
+  <header class="sticky top-0 z-30 bg-white/95 dark:bg-fluent-cardDark/95 backdrop-blur-md border-b border-slate-200 dark:border-fluent-borderDark shadow-sm">
+    <!-- Faixa Superior com Banner Institucional CAP/UFU -->
+    <div class="bg-[#fdf6e7] border-b border-amber-200/80">
+      <div class="max-w-6xl mx-auto px-4 sm:px-6 py-2 flex items-center justify-center">
+        <!-- Banner Institucional CAP / UFU com Logos Vetoriais de Alta Precisão -->
+        <div class="w-full max-w-4xl py-1 px-1">
+          <svg viewBox="0 0 920 112" class="w-full h-auto max-h-20" role="img" aria-label="CAP - Colégio de Aplicação da Universidade Federal de Uberlândia | Sorteio Público | UFU">
+            <rect width="920" height="112" rx="8" fill="#fdf6e7" />
+
+            <!-- LOGO CAP (Geometria exata conforme imagem de referência) -->
+            <g transform="translate(10, 12)">
+              <!-- Letra C: Metade superior azul médio (#263477), metade inferior azul marinho (#0c184c), fenda horizontal central -->
+              <path d="M 42,4 L 74,4 L 74,40 L 40,40 L 40,44 L 0,44 C 0,21.9 18.8,4 42,4 Z" fill="#263477" />
+              <path d="M 0,44 L 40,44 L 40,48 L 74,48 L 74,84 L 42,84 C 18.8,84 0,66.1 0,44 Z" fill="#0c184c" />
+
+              <!-- Letra A: Trapézio dividido verticalmente — esquerda laranja (#f39314), direita amarelo ouro (#fbc424), recorte retangular inferior -->
+              <polygon points="105,4 114,4 114,61 108,61 108,84 82,84" fill="#f39314" />
+              <polygon points="114,4 123,4 146,84 120,84 120,61 114,61" fill="#fbc424" />
+
+              <!-- Letra P: Haste vertical azul marinho (#0c184c) + bojo semicircular direito azul médio (#263477) -->
+              <rect x="155" y="4" width="28" height="80" fill="#0c184c" />
+              <path d="M 183,4 L 195,4 C 216.5,4 233,19.2 233,38 C 233,56.8 216.5,72 195,72 L 188,72 L 188,43 L 183,43 Z" fill="#263477" />
+            </g>
+
+            <!-- Texto Institucional Central -->
+            <g transform="translate(262, 33)" fill="#132968" font-family="Inter, Arial, sans-serif" font-weight="600" font-size="20.5">
+              <text x="0" y="0">Colégio de Aplicação da</text>
+              <text x="0" y="25">Universidade Federal</text>
+              <text x="0" y="50">de Uberlândia</text>
+            </g>
+
+            <!-- Divisor Vertical e Sorteio Público -->
+            <line x1="564" y1="22" x2="564" y2="88" stroke="#132968" stroke-width="2.5" />
+            <g transform="translate(584, 48)" fill="#132968" font-family="Inter, Arial, sans-serif" font-weight="600" font-size="20.5">
+              <text x="0" y="0">Sorteio</text>
+              <text x="0" y="25">Público</text>
+            </g>
+
+            <!-- EMBLEMA UFU (Octógono azul institucional #0054a6 com trilhas geométricas exatas) -->
+            <g transform="translate(792, 12)">
+              <svg viewBox="0 0 100 100" width="88" height="88">
+                <!-- Peça 1: "U" externo esquerdo -->
+                <polygon points="7,31 24,14 24,69 34,79 56,79 68,67 68,31 75,24 91,24 95,28 76,28 72,32 72,69 58,83 32,83 7,58" fill="#0054a6" />
+                <!-- Peça 2: Bloco central superior -->
+                <polygon points="34,4 71,4 89,22 71,22 64,29 64,63 60,67 38,67 34,63" fill="#0054a6" />
+                <!-- Peça 3: Bloco inferior direito -->
+                <polygon points="76,32 96,32 96,68 70,94 51,94 76,69" fill="#0054a6" />
+                <!-- Peça 4: Faixa diagonal inferior esquerda -->
+                <polygon points="7,63 38,94 46,94 70,70 67,67 57,77 35,77 22,64 22,48" fill="#0054a6" />
+              </svg>
+            </g>
+          </svg>
+        </div>
+      </div>
+    </div>
+
+    <!-- Barra Principal do Aplicativo -->
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 py-3 flex flex-wrap items-center justify-between gap-4">
+      <div class="flex items-center gap-3">
+        <!-- Ícone Institucional CAP/UFU -->
+        <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-cap-navy to-blue-900 flex items-center justify-center text-amber-400 shadow-sm shrink-0 border border-amber-400/30">
+          <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z" />
+            <path d="m9 12 2 2 4-4" />
+          </svg>
+        </div>
+        <div>
+          <div class="flex items-center gap-2 flex-wrap">
+            <h1 class="text-base sm:text-lg font-bold tracking-tight text-cap-navy dark:text-white leading-tight">
+              Hash Tool CAP/UFU
+            </h1>
+            <span class="text-[11px] font-semibold px-2.5 py-0.5 rounded-full bg-amber-500/15 text-amber-800 dark:text-amber-300 border border-amber-500/30">
+              Auditoria &amp; Integridade
+            </span>
+          </div>
+          <p class="text-xs text-slate-600 dark:text-slate-400">Verificação de Integridade • MD5 de Arquivos (Processamento Local)</p>
+        </div>
+      </div>
+
+      <!-- Controles Globais: Maiúsculas/Minúsculas e Tema -->
+      <div class="flex items-center gap-2 sm:gap-3">
+        <!-- Alternador de Caixa (Maiúsculas / Minúsculas) -->
+        <div class="flex items-center bg-slate-100 dark:bg-fluent-surfaceDark p-1 rounded-lg border border-slate-200 dark:border-fluent-borderDark" role="group" aria-label="Formato hexadecimal">
+          <button id="btn-lower" type="button" class="px-2.5 py-1 text-xs font-mono font-medium rounded-md transition-all bg-white dark:bg-fluent-cardDark text-cap-navy dark:text-fluent-accentLight shadow-sm">
+            abc (min)
+          </button>
+          <button id="btn-upper" type="button" class="px-2.5 py-1 text-xs font-mono font-medium rounded-md transition-all text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-slate-200">
+            ABC (MAI)
+          </button>
+        </div>
+
+        <!-- Alternador de Tema Claro / Escuro -->
+        <button id="btn-theme" type="button" title="Alternar tema claro/escuro" aria-label="Alternar tema claro/escuro"
+          class="p-2.5 rounded-lg bg-slate-100 dark:bg-fluent-surfaceDark hover:bg-slate-200 dark:hover:bg-slate-700 border border-slate-200 dark:border-fluent-borderDark text-slate-700 dark:text-slate-200 transition-colors">
+          <svg id="icon-sun" class="w-4 h-4 hidden dark:block" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="12" cy="12" r="4"></circle>
+            <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"></path>
+          </svg>
+          <svg id="icon-moon" class="w-4 h-4 block dark:hidden" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"></path>
+          </svg>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Conteúdo Principal -->
+  <main class="flex-1 max-w-6xl w-full mx-auto px-4 sm:px-6 py-6 space-y-6">
+
+    <!-- Barra Superior de Título da Seção + Botão Exportar Relatório (ODS) -->
+    <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+      <div class="inline-flex items-center gap-2 py-2 px-4 rounded-xl bg-white dark:bg-fluent-cardDark border border-slate-200 dark:border-fluent-borderDark text-sm font-semibold text-cap-navy dark:text-white shadow-sm self-start">
+        <svg class="w-4 h-4 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M14.5 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7.5L14.5 2z"></path>
+          <polyline points="14 2 14 8 20 8"></polyline>
+        </svg>
+        <span>Arquivos (MD5)</span>
+      </div>
+
+      <!-- Botão Exportar Relatório (ODS) na parte superior -->
+      <button id="btn-export-ods" type="button"
+        title="Exportar relatório em planilha ODS (Arquivos MD5)"
+        class="inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl text-xs sm:text-sm font-semibold bg-cap-navy hover:bg-blue-900 dark:bg-sky-600 dark:hover:bg-sky-500 text-white shadow-sm transition-colors shrink-0">
+        <svg class="w-4 h-4 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
+          <polyline points="7 10 12 15 17 10"></polyline>
+          <line x1="12" y1="15" x2="12" y2="3"></line>
+        </svg>
+        <span>Exportar Relatório (ODS)</span>
+      </button>
+    </div>
+
+    <!-- =================================================================== -->
+    <!-- SEÇÃO: ARQUIVOS (MD5)                                               -->
+    <!-- =================================================================== -->
+    <section id="panel-files" aria-label="Verificação de Arquivos MD5" class="space-y-5">
+
+      <!-- Zona de Arrastar e Soltar (Drag and Drop) -->
+      <div id="drop-zone" tabindex="0" role="button" aria-label="Área para arrastar arquivos ou clicar para selecionar"
+        class="group relative rounded-2xl border-2 border-dashed border-slate-300 dark:border-fluent-borderDark bg-white dark:bg-fluent-cardDark hover:border-cap-navy dark:hover:border-sky-400 hover:bg-blue-50/40 dark:hover:bg-sky-950/15 transition-all p-8 sm:p-10 text-center cursor-pointer focus:outline-none focus:ring-2 focus:ring-cap-navy dark:focus:ring-sky-500">
+        <input id="file-input" type="file" multiple class="hidden" />
+        <div class="mx-auto w-14 h-14 rounded-2xl bg-cap-navy/10 dark:bg-sky-500/15 text-cap-navy dark:text-fluent-accentLight flex items-center justify-center mb-4 group-hover:scale-105 transition-transform">
+          <svg class="w-7 h-7" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
+            <polyline points="17 8 12 3 7 8"></polyline>
+            <line x1="12" y1="3" x2="12" y2="15"></line>
+          </svg>
+        </div>
+        <h2 class="text-base sm:text-lg font-semibold text-slate-800 dark:text-slate-100">
+          Arraste seus arquivos aqui ou clique para selecionar
+        </h2>
+        <p class="mt-1.5 text-xs sm:text-sm text-slate-500 dark:text-slate-400 max-w-xl mx-auto">
+          Suporte a múltiplos arquivos simultâneos de qualquer formato (PDF, ZIP, EXE, ISO, planilhas, documentos) com leitura incremental em blocos de 2 MB para arquivos grandes.
+        </p>
+      </div>
+
+      <!-- Barra de Ferramentas e Validação Global de MD5 -->
+      <div class="rounded-2xl bg-white dark:bg-fluent-cardDark border border-slate-200 dark:border-fluent-borderDark p-4 sm:p-5 space-y-4 shadow-sm">
+        <div class="flex flex-col lg:flex-row lg:items-end justify-between gap-4">
+          <!-- Campo Global de Hash MD5 Esperado -->
+          <div class="flex-1 space-y-1.5">
+            <label for="global-md5-expected" class="flex items-center justify-between text-xs font-medium text-slate-700 dark:text-slate-300">
+              <span>Validar Hash MD5 esperado (comparação rápida / global)</span>
+              <span id="global-md5-hint" class="font-mono text-[11px] text-slate-400">32 caracteres hexadecimais</span>
+            </label>
+            <div class="relative flex items-center">
+              <input id="global-md5-expected" type="text" spellcheck="false" autocomplete="off"
+                placeholder="Cole aqui o hash MD5 esperado (ex: d41d8cd98f00b204e9800998ecf8427e)..."
+                class="w-full rounded-xl bg-slate-50 dark:bg-fluent-surfaceDark border border-slate-300 dark:border-fluent-borderDark px-3.5 py-2.5 pr-10 text-xs sm:text-sm font-mono text-slate-900 dark:text-slate-100 placeholder:text-slate-400 focus:outline-none focus:ring-2 focus:ring-cap-navy dark:focus:ring-sky-500" />
+              <button id="btn-clear-global-md5" type="button" title="Limpar campo de validação"
+                class="hidden absolute right-2.5 p-1 rounded-md text-slate-400 hover:text-slate-600 dark:hover:text-slate-200">
+                <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                  <line x1="18" y1="6" x2="6" y2="18"></line>
+                  <line x1="6" y1="6" x2="18" y2="18"></line>
+                </svg>
+              </button>
+            </div>
+          </div>
+
+          <!-- Ação de Limpar Lista (Exportar foi unificado no topo) -->
+          <div class="flex flex-wrap items-center gap-2.5 shrink-0">
+            <button id="btn-clear-files" type="button" disabled
+              class="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl text-xs sm:text-sm font-medium bg-slate-100 dark:bg-fluent-surfaceDark hover:bg-rose-500/10 hover:text-rose-600 dark:hover:text-rose-400 disabled:opacity-40 disabled:pointer-events-none text-slate-700 dark:text-slate-200 border border-slate-200 dark:border-fluent-borderDark transition-colors">
+              <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <polyline points="3 6 5 6 21 6"></polyline>
+                <path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6m3 0V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"></path>
+              </svg>
+              <span>Limpar Lista</span>
+            </button>
+          </div>
+        </div>
+
+        <!-- Resumo de Contadores -->
+        <div id="files-summary" class="hidden pt-3 border-t border-slate-200 dark:border-fluent-borderDark flex flex-wrap items-center justify-between gap-2 text-xs text-slate-500 dark:text-slate-400">
+          <div class="flex items-center gap-4">
+            <span>Arquivos na lista: <strong id="count-total" class="text-slate-800 dark:text-slate-200">0</strong></span>
+            <span>Concluídos: <strong id="count-done" class="text-slate-800 dark:text-slate-200">0</strong></span>
+          </div>
+          <span class="text-[11px]">Compatível com <code class="font-mono bg-slate-100 dark:bg-fluent-surfaceDark px-1.5 py-0.5 rounded">certutil -hashfile MD5</code> e <code class="font-mono bg-slate-100 dark:bg-fluent-surfaceDark px-1.5 py-0.5 rounded">md5sum</code></span>
+        </div>
+      </div>
+
+      <!-- Lista / Tabela Estruturada de Arquivos -->
+      <div id="files-empty-state" class="rounded-2xl bg-white dark:bg-fluent-cardDark border border-slate-200 dark:border-fluent-borderDark p-10 text-center">
+        <p class="text-sm text-slate-500 dark:text-slate-400">Nenhum arquivo adicionado ainda. Arraste arquivos acima para calcular o hash MD5.</p>
+      </div>
+
+      <div id="files-list-container" class="hidden space-y-3" aria-live="polite">
+        <!-- Os cards/linhas dos arquivos são inseridos dinamicamente aqui -->
+      </div>
+
+    </section>
+
+  </main>
+
+  <!-- Rodapé Discreto de Privacidade -->
+  <footer class="mt-auto border-t border-slate-200 dark:border-fluent-borderDark bg-white/60 dark:bg-fluent-cardDark/60 py-4 px-4 sm:px-6">
+    <div class="max-w-6xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-2 text-xs text-slate-500 dark:text-slate-400">
+      <div class="flex items-center gap-2">
+        <svg class="w-4 h-4 text-emerald-500 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <rect x="3" y="11" width="18" height="11" rx="2" ry="2"></rect>
+          <path d="M7 11V7a5 5 0 0 1 10 0v4"></path>
+        </svg>
+        <span>Processamento 100% local no navegador — nenhum arquivo é enviado para servidores externos.</span>
+      </div>
+      <span class="text-[11px] font-mono text-slate-400">MD5 (RFC 1321)</span>
+    </div>
+  </footer>
+
+  <!-- Notificação Flutuante (Toast) -->
+  <div id="toast-container" class="fixed bottom-5 right-5 z-50 flex flex-col gap-2 pointer-events-none"></div>
+
+  <script>
+    /**
+     * =========================================================================
+     * IMPLEMENTAÇÃO INCREMENTAL PURA DE MD5 (RFC 1321) PARA BYTES BINÁRIOS
+     * Compatível 100% com `certutil -hashfile arquivo MD5` e `md5sum`.
+     * Suporta leitura em chunks (ArrayBuffer/Uint8Array) sem travar a UI.
+     * =========================================================================
+     */
+    class IncrementalMD5 {
+      constructor() {
+        this.reset();
+      }
+
+      reset() {
+        // Estado inicial padrão RFC 1321 (little-endian)
+        this._state = new Int32Array([0x67452301, 0xefcdab89, 0x98badcfe, 0x10325476]);
+        this._buffer = new Uint8Array(64);
+        this._bufferLength = 0;
+        this._totalBytes = 0;
+      }
+
+      /**
+       * Adiciona um chunk binário (ArrayBuffer ou Uint8Array) ao estado do MD5.
+       */
+      append(chunk) {
+        const data = chunk instanceof Uint8Array ? chunk : new Uint8Array(chunk);
+        const len = data.length;
+        if (len === 0) return this;
+
+        this._totalBytes += len;
+        let offset = 0;
+
+        // Se há bytes pendentes no buffer de 64 bytes, completa o bloco primeiro
+        if (this._bufferLength > 0) {
+          const needed = 64 - this._bufferLength;
+          if (len < needed) {
+            this._buffer.set(data, this._bufferLength);
+            this._bufferLength += len;
+            return this;
+          }
+          this._buffer.set(data.subarray(0, needed), this._bufferLength);
+          this._processBlock(this._buffer, 0);
+          this._bufferLength = 0;
+          offset = needed;
+        }
+
+        // Processa todos os blocos completos de 64 bytes diretamente
+        while (offset + 64 <= len) {
+          this._processBlock(data, offset);
+          offset += 64;
+        }
+
+        // Armazena o restante (< 64 bytes) no buffer
+        if (offset < len) {
+          const remaining = len - offset;
+          this._buffer.set(data.subarray(offset), 0);
+          this._bufferLength = remaining;
+        }
+
+        return this;
+      }
+
+      /**
+       * Finaliza o padding RFC 1321 e retorna o digest hexadecimal em minúsculas.
+       */
+      end() {
+        const finalBlock = new Uint8Array(128);
+        finalBlock.set(this._buffer.subarray(0, this._bufferLength), 0);
+
+        let pos = this._bufferLength;
+        // Bit '1' seguido de zeros (0x80)
+        finalBlock[pos++] = 0x80;
+
+        // Se não couber o comprimento de 64 bits no bloco atual, preenche até 64 e usa segundo bloco
+        const totalBlockLen = pos > 56 ? 128 : 64;
+        while (pos < totalBlockLen - 8) {
+          finalBlock[pos++] = 0x00;
+        }
+
+        // Comprimento total em bits (little-endian 64-bit unsigned)
+        // Suporta arquivos bem acima de 4 GB sem perda de precisão (até 2^53 bits)
+        const totalBits = this._totalBytes * 8;
+        const lowBits = totalBits >>> 0;
+        const highBits = Math.floor(totalBits / 0x100000000) >>> 0;
+
+        const view = new DataView(finalBlock.buffer);
+        view.setUint32(totalBlockLen - 8, lowBits, true);
+        view.setUint32(totalBlockLen - 4, highBits, true);
+
+        this._processBlock(finalBlock, 0);
+        if (totalBlockLen === 128) {
+          this._processBlock(finalBlock, 64);
+        }
+
+        // Converte os 4 registradores de 32 bits (little-endian) para string hex
+        const hexChars = '0123456789abcdef';
+        let hex = '';
+        for (let i = 0; i < 4; i++) {
+          const word = this._state[i];
+          for (let j = 0; j < 4; j++) {
+            const byte = (word >>> (j * 8)) & 0xff;
+            hex += hexChars[(byte >>> 4) & 0x0f] + hexChars[byte & 0x0f];
+          }
+        }
+        return hex;
+      }
+
+      /**
+       * Transformação principal de 64 bytes (16 palavras de 32 bits little-endian).
+       */
+      _processBlock(bytes, offset) {
+        const x = new Int32Array(16);
+        for (let i = 0; i < 16; i++) {
+          const j = offset + i * 4;
+          x[i] =
+            (bytes[j]) |
+            (bytes[j + 1] << 8) |
+            (bytes[j + 2] << 16) |
+            (bytes[j + 3] << 24);
+        }
+
+        let a = this._state[0];
+        let b = this._state[1];
+        let c = this._state[2];
+        let d = this._state[3];
+
+        // Funções auxiliares inline da rodada MD5
+        const ff = (a, b, c, d, x, s, ac) => {
+          a = (a + ((b & c) | (~b & d)) + x + ac) | 0;
+          return (((a << s) | (a >>> (32 - s))) + b) | 0;
+        };
+        const gg = (a, b, c, d, x, s, ac) => {
+          a = (a + ((b & d) | (c & ~d)) + x + ac) | 0;
+          return (((a << s) | (a >>> (32 - s))) + b) | 0;
+        };
+        const hh = (a, b, c, d, x, s, ac) => {
+          a = (a + (b ^ c ^ d) + x + ac) | 0;
+          return (((a << s) | (a >>> (32 - s))) + b) | 0;
+        };
+        const ii = (a, b, c, d, x, s, ac) => {
+          a = (a + (c ^ (b | ~d)) + x + ac) | 0;
+          return (((a << s) | (a >>> (32 - s))) + b) | 0;
+        };
+
+        // Rodada 1
+        a = ff(a, b, c, d, x[0],  7, 0xd76aa478);
+        d = ff(d, a, b, c, x[1],  12, 0xe8c7b756);
+        c = ff(c, d, a, b, x[2],  17, 0x242070db);
+        b = ff(b, c, d, a, x[3],  22, 0xc1bdceee);
+        a = ff(a, b, c, d, x[4],  7, 0xf57c0faf);
+        d = ff(d, a, b, c, x[5],  12, 0x4787c62a);
+        c = ff(c, d, a, b, x[6],  17, 0xa8304613);
+        b = ff(b, c, d, a, x[7],  22, 0xfd469501);
+        a = ff(a, b, c, d, x[8],  7, 0x698098d8);
+        d = ff(d, a, b, c, x[9],  12, 0x8b44f7af);
+        c = ff(c, d, a, b, x[10], 17, 0xffff5bb1);
+        b = ff(b, c, d, a, x[11], 22, 0x895cd7be);
+        a = ff(a, b, c, d, x[12], 7, 0x6b901122);
+        d = ff(d, a, b, c, x[13], 12, 0xfd987193);
+        c = ff(c, d, a, b, x[14], 17, 0xa679438e);
+        b = ff(b, c, d, a, x[15], 22, 0x49b40821);
+
+        // Rodada 2
+        a = gg(a, b, c, d, x[1],  5, 0xf61e2562);
+        d = gg(d, a, b, c, x[6],  9, 0xc040b340);
+        c = gg(c, d, a, b, x[11], 14, 0x265e5a51);
+        b = gg(b, c, d, a, x[0],  20, 0xe9b6c7aa);
+        a = gg(a, b, c, d, x[5],  5, 0xd62f105d);
+        d = gg(d, a, b, c, x[10], 9, 0x02441453);
+        c = gg(c, d, a, b, x[15], 14, 0xd8a1e681);
+        b = gg(b, c, d, a, x[4],  20, 0xe7d3fbc8);
+        a = gg(a, b, c, d, x[9],  5, 0x21e1cde6);
+        d = gg(d, a, b, c, x[14], 9, 0xc33707d6);
+        c = gg(c, d, a, b, x[3],  14, 0xf4d50d87);
+        b = gg(b, c, d, a, x[8],  20, 0x455a14ed);
+        a = gg(a, b, c, d, x[13], 5, 0xa9e3e905);
+        d = gg(d, a, b, c, x[2],  9, 0xfcefa3f8);
+        c = gg(c, d, a, b, x[7],  14, 0x676f02d9);
+        b = gg(b, c, d, a, x[12], 20, 0x8d2a4c8a);
+
+        // Rodada 3
+        a = hh(a, b, c, d, x[5],  4, 0xfffa3942);
+        d = hh(d, a, b, c, x[8],  11, 0x8771f681);
+        c = hh(c, d, a, b, x[11], 16, 0x6d9d6122);
+        b = hh(b, c, d, a, x[14], 23, 0xfde5380c);
+        a = hh(a, b, c, d, x[1],  4, 0xa4beea44);
+        d = hh(d, a, b, c, x[4],  11, 0x4bdecfa9);
+        c = hh(c, d, a, b, x[7],  16, 0xf6bb4b60);
+        b = hh(b, c, d, a, x[10], 23, 0xbebfbc70);
+        a = hh(a, b, c, d, x[13], 4, 0x289b7ec6);
+        d = hh(d, a, b, c, x[0],  11, 0xeaa127fa);
+        c = hh(c, d, a, b, x[3],  16, 0xd4ef3085);
+        b = hh(b, c, d, a, x[6],  23, 0x04881d05);
+        a = hh(a, b, c, d, x[9],  4, 0xd9d4d039);
+        d = hh(d, a, b, c, x[12], 11, 0xe6db99e5);
+        c = hh(c, d, a, b, x[15], 16, 0x1fa27cf8);
+        b = hh(b, c, d, a, x[2],  23, 0xc4ac5665);
+
+        // Rodada 4
+        a = ii(a, b, c, d, x[0],  6, 0xf4292244);
+        d = ii(d, a, b, c, x[7],  10, 0x432aff97);
+        c = ii(c, d, a, b, x[14], 15, 0xab9423a7);
+        b = ii(b, c, d, a, x[5],  21, 0xfc93a039);
+        a = ii(a, b, c, d, x[12], 6, 0x655b59c3);
+        d = ii(d, a, b, c, x[3],  10, 0x8f0ccc92);
+        c = ii(c, d, a, b, x[10], 15, 0xffeff47d);
+        b = ii(b, c, d, a, x[1],  21, 0x85845dd1);
+        a = ii(a, b, c, d, x[8],  6, 0x6fa87e4f);
+        d = ii(d, a, b, c, x[15], 10, 0xfe2ce6e0);
+        c = ii(c, d, a, b, x[6],  15, 0xa3014314);
+        b = ii(b, c, d, a, x[13], 21, 0x4e0811a1);
+        a = ii(a, b, c, d, x[4],  6, 0xf7537e82);
+        d = ii(d, a, b, c, x[11], 10, 0xbd3af235);
+        c = ii(c, d, a, b, x[2],  15, 0x2ad7d2bb);
+        b = ii(b, c, d, a, x[9],  21, 0xeb86d391);
+
+        this._state[0] = (this._state[0] + a) | 0;
+        this._state[1] = (this._state[1] + b) | 0;
+        this._state[2] = (this._state[2] + c) | 0;
+        this._state[3] = (this._state[3] + d) | 0;
+      }
+    }
+
+    /**
+     * =========================================================================
+     * ESTADO DA APLICAÇÃO E UTILITÁRIOS
+     * =========================================================================
+     */
+    const state = {
+      uppercase: false, // Padrão minúsculo
+      files: [],        // Lista de objetos { id, name, size, progress, status, hash, individualExpected }
+      globalExpectedMD5: '',
+    };
+
+    let fileIdCounter = 1;
+    const CHUNK_SIZE = 2 * 1024 * 1024; // 2 MB por chunk para ótima velocidade e fluidez
+
+    // Formata bytes em B, KB, MB, GB (padrão pt-BR com vírgula decimal)
+    function formatBytes(bytes) {
+      if (bytes === 0) return '0 B';
+      const units = ['B', 'KB', 'MB', 'GB', 'TB'];
+      const k = 1024;
+      const i = Math.floor(Math.log(bytes) / Math.log(k));
+      const val = bytes / Math.pow(k, i);
+      return `${val.toLocaleString('pt-BR', { minimumFractionDigits: i === 0 ? 0 : 2, maximumFractionDigits: 2 })} ${units[i]}`;
+    }
+
+    // Formata hash conforme preferência de caixa (maiúscula/minúscula)
+    function formatHashCase(hash) {
+      if (!hash) return '';
+      return state.uppercase ? hash.toUpperCase() : hash.toLowerCase();
+    }
+
+    // Normaliza entrada do usuário removendo espaços e convertendo para minúsculas
+    function normalizeHashInput(str) {
+      return (str || '').replace(/\s+/g, '').toLowerCase();
+    }
+
+    // Escapa HTML para evitar XSS em nomes de arquivos
+    function escapeHtml(str) {
+      const div = document.createElement('div');
+      div.textContent = str;
+      return div.innerHTML;
+    }
+
+    // Exibe notificação discreta (Toast) sem usar alert()
+    function showToast(message, type = 'info') {
+      const container = document.getElementById('toast-container');
+      const toast = document.createElement('div');
+      let bgClass = 'bg-slate-800 dark:bg-fluent-surfaceDark text-white border border-slate-700';
+      if (type === 'success') {
+        bgClass = 'bg-emerald-600 text-white';
+      } else if (type === 'warning') {
+        bgClass = 'bg-amber-600 text-white';
+      }
+
+      const iconSvg = type === 'warning'
+        ? `<svg class="w-4 h-4 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+             <circle cx="12" cy="12" r="10"></circle>
+             <line x1="12" y1="8" x2="12" y2="12"></line>
+             <line x1="12" y1="16" x2="12.01" y2="16"></line>
+           </svg>`
+        : `<svg class="w-4 h-4 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+             <polyline points="20 6 9 17 4 12"></polyline>
+           </svg>`;
+
+      toast.className = `pointer-events-auto flex items-center gap-2 px-4 py-2.5 rounded-xl text-xs font-medium shadow-lg transition-all duration-200 transform translate-y-2 opacity-0 ${bgClass}`;
+      toast.innerHTML = `${iconSvg}<span>${escapeHtml(message)}</span>`;
+      container.appendChild(toast);
+
+      requestAnimationFrame(() => {
+        toast.classList.remove('translate-y-2', 'opacity-0');
+      });
+
+      setTimeout(() => {
+        toast.classList.add('opacity-0', 'translate-y-2');
+        setTimeout(() => toast.remove(), 220);
+      }, 2600);
+    }
+
+    // Copia texto para a área de transferência compatível com iframes (document.execCommand)
+    function copyTextToClipboard(text, triggerButton = null) {
+      if (!text) return;
+      const textarea = document.createElement('textarea');
+      textarea.value = text;
+      textarea.style.position = 'fixed';
+      textarea.style.opacity = '0';
+      document.body.appendChild(textarea);
+      textarea.focus();
+      textarea.select();
+
+      let copied = false;
+      try {
+        copied = document.execCommand('copy');
+      } catch (err) {
+        copied = false;
+      }
+      document.body.removeChild(textarea);
+
+      if (copied) {
+        if (triggerButton) {
+          const originalHTML = triggerButton.innerHTML;
+          triggerButton.innerHTML = `
+            <svg class="w-3.5 h-3.5 text-emerald-500" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
+              <polyline points="20 6 9 17 4 12"></polyline>
+            </svg>
+            <span class="text-emerald-600 dark:text-emerald-400 font-semibold">Copiado!</span>
+          `;
+          setTimeout(() => {
+            triggerButton.innerHTML = originalHTML;
+          }, 1600);
+        } else {
+          showToast('Hash copiado para a área de transferência!', 'success');
+        }
+      }
+    }
+
+    /**
+     * =========================================================================
+     * PROCESSAMENTO DE ARQUIVOS EM CHUNKS (MD5)
+     * =========================================================================
+     */
+    function readSliceAsArrayBuffer(blob) {
+      return new Promise((resolve, reject) => {
+        const reader = new FileReader();
+        reader.onload = () => resolve(reader.result);
+        reader.onerror = () => reject(reader.error || new Error('Erro ao ler bloco do arquivo.'));
+        reader.readAsArrayBuffer(blob);
+      });
+    }
+
+    async function computeFileMD5(fileEntry) {
+      const md5 = new IncrementalMD5();
+      const file = fileEntry.rawFile;
+      const totalSize = file.size;
+
+      try {
+        if (totalSize === 0) {
+          fileEntry.progress = 100;
+          fileEntry.hash = md5.end();
+          fileEntry.status = 'done';
+          renderFileRow(fileEntry);
+          updateFilesToolbarState();
+          return;
+        }
+
+        let offset = 0;
+        while (offset < totalSize) {
+          // Verifica se o item ainda está na lista (caso usuário tenha clicado em Limpar)
+          if (!state.files.some(f => f.id === fileEntry.id)) return;
+
+          const end = Math.min(offset + CHUNK_SIZE, totalSize);
+          const slice = file.slice(offset, end);
+          const buffer = await readSliceAsArrayBuffer(slice);
+          md5.append(buffer);
+
+          offset = end;
+          fileEntry.progress = Math.round((offset / totalSize) * 100);
+          renderFileRow(fileEntry);
+
+          // Cede controle brevemente ao event loop para manter a UI responsiva em arquivos grandes
+          await new Promise(r => setTimeout(r, 0));
+        }
+
+        fileEntry.hash = md5.end();
+        fileEntry.progress = 100;
+        fileEntry.status = 'done';
+      } catch (err) {
+        fileEntry.status = 'error';
+        fileEntry.errorMessage = err.message || 'Falha na leitura do arquivo';
+      }
+
+      renderFileRow(fileEntry);
+      updateFilesToolbarState();
+    }
+
+    function handleFilesAdded(fileList) {
+      if (!fileList || fileList.length === 0) return;
+
+      const newEntries = Array.from(fileList).map(file => ({
+        id: fileIdCounter++,
+        rawFile: file,
+        name: file.name,
+        size: file.size,
+        progress: 0,
+        status: 'hashing',
+        hash: '',
+        individualExpected: '',
+      }));
+
+      state.files.push(...newEntries);
+      renderAllFiles();
+      updateFilesToolbarState();
+
+      // Processa sequencialmente para evitar contenção de disco/memória em múltiplos arquivos grandes
+      (async () => {
+        for (const entry of newEntries) {
+          if (state.files.some(f => f.id === entry.id)) {
+            await computeFileMD5(entry);
+          }
+        }
+      })();
+    }
+
+    /**
+     * Avalia o status de validação de um arquivo considerando o campo individual
+     * (prioritário se preenchido) ou o campo global de validação MD5.
+     */
+    function evaluateFileValidation(fileEntry) {
+      if (fileEntry.status !== 'done' || !fileEntry.hash) {
+        return { state: 'pending', label: 'Aguardando cálculo' };
+      }
+
+      const expected = normalizeHashInput(fileEntry.individualExpected) || normalizeHashInput(state.globalExpectedMD5);
+      if (!expected) {
+        return { state: 'none', label: 'Não validado' };
+      }
+
+      const actual = fileEntry.hash.toLowerCase();
+      if (actual === expected) {
+        return { state: 'valid', label: 'Válido (Corresponde)' };
+      }
+      return { state: 'invalid', label: 'Inválido (Divergente)' };
+    }
+
+    function getValidationBadgeHTML(validation) {
+      if (validation.state === 'valid') {
+        return `
+          <span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg text-xs font-medium bg-emerald-500/15 text-emerald-700 dark:text-emerald-300 border border-emerald-500/30">
+            <svg class="w-3.5 h-3.5 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"></path>
+              <polyline points="22 4 12 14.01 9 11.01"></polyline>
+            </svg>
+            <span>Válido (Corresponde)</span>
+          </span>
+        `;
+      }
+      if (validation.state === 'invalid') {
+        return `
+          <span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg text-xs font-medium bg-rose-500/15 text-rose-700 dark:text-rose-300 border border-rose-500/30">
+            <svg class="w-3.5 h-3.5 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+              <circle cx="12" cy="12" r="10"></circle>
+              <line x1="12" y1="8" x2="12" y2="12"></line>
+              <line x1="12" y1="16" x2="12.01" y2="16"></line>
+            </svg>
+            <span>Inválido (Divergente)</span>
+          </span>
+        `;
+      }
+      return `
+        <span class="inline-flex items-center px-2.5 py-1 rounded-lg text-[11px] font-medium bg-slate-100 dark:bg-fluent-surfaceDark text-slate-500 dark:text-slate-400">
+          ${escapeHtml(validation.label)}
+        </span>
+      `;
+    }
+
+    function buildFileCardHTML(fileEntry) {
+      const formattedHash = formatHashCase(fileEntry.hash);
+      const validation = evaluateFileValidation(fileEntry);
+
+      let borderHighlight = 'border-slate-200 dark:border-fluent-borderDark';
+      if (validation.state === 'valid') borderHighlight = 'border-emerald-500/50 dark:border-emerald-500/40';
+      if (validation.state === 'invalid') borderHighlight = 'border-rose-500/50 dark:border-rose-500/40';
+
+      return `
+        <div id="file-card-${fileEntry.id}" class="rounded-2xl bg-white dark:bg-fluent-cardDark border ${borderHighlight} p-4 sm:p-5 shadow-sm transition-colors space-y-3.5">
+          <!-- Linha Superior: Nome, Tamanho e Status -->
+          <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+            <div class="flex items-center gap-3 min-w-0">
+              <div class="w-9 h-9 rounded-xl bg-slate-100 dark:bg-fluent-surfaceDark flex items-center justify-center text-sky-600 dark:text-fluent-accentLight shrink-0">
+                <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                  <path d="M13 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V9z"></path>
+                  <polyline points="13 2 13 9 20 9"></polyline>
+                </svg>
+              </div>
+              <div class="min-w-0">
+                <p class="text-sm font-semibold text-slate-900 dark:text-slate-100 truncate" title="${escapeHtml(fileEntry.name)}">
+                  ${escapeHtml(fileEntry.name)}
+                </p>
+                <p class="text-xs text-slate-500 dark:text-slate-400 font-mono">
+                  ${formatBytes(fileEntry.size)}
+                </p>
+              </div>
+            </div>
+
+            <div class="flex items-center gap-2 self-start sm:self-center shrink-0">
+              <div id="file-badge-${fileEntry.id}">
+                ${getValidationBadgeHTML(validation)}
+              </div>
+              <button type="button" data-remove-id="${fileEntry.id}" title="Remover arquivo da lista"
+                class="p-1.5 rounded-lg text-slate-400 hover:text-rose-500 hover:bg-rose-500/10 transition-colors">
+                <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                  <line x1="18" y1="6" x2="6" y2="18"></line>
+                  <line x1="6" y1="6" x2="18" y2="18"></line>
+                </svg>
+              </button>
+            </div>
+          </div>
+
+          <!-- Barra de Progresso (visível durante cálculo) -->
+          ${fileEntry.status === 'hashing' ? `
+            <div class="space-y-1">
+              <div class="flex justify-between text-[11px] font-mono text-slate-500 dark:text-slate-400">
+                <span>Calculando MD5 em blocos...</span>
+                <span>${fileEntry.progress}%</span>
+              </div>
+              <div class="w-full h-2 rounded-full bg-slate-100 dark:bg-fluent-surfaceDark overflow-hidden">
+                <div class="h-full bg-sky-500 transition-all duration-150" style="width: ${fileEntry.progress}%"></div>
+              </div>
+            </div>
+          ` : ''}
+
+          <!-- Resultado MD5 + Botão Copiar + Campo Individual de Validação -->
+          ${fileEntry.status === 'done' ? `
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-3 pt-1">
+              <!-- Hash MD5 Gerado -->
+              <div class="lg:col-span-7 flex items-center gap-2 bg-slate-50 dark:bg-neutral-900/70 border border-slate-200 dark:border-fluent-borderDark rounded-xl px-3 py-2">
+                <span class="text-[11px] font-semibold uppercase tracking-wider text-slate-400 select-none">MD5</span>
+                <code id="file-hash-text-${fileEntry.id}" class="flex-1 text-xs sm:text-[13px] font-mono text-sky-700 dark:text-fluent-accentLight truncate select-all" title="${formattedHash}">
+                  ${formattedHash}
+                </code>
+                <button type="button" data-copy-id="${fileEntry.id}"
+                  class="inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg text-xs font-medium bg-white dark:bg-fluent-surfaceDark hover:bg-sky-500/15 text-slate-700 dark:text-slate-200 border border-slate-200 dark:border-fluent-borderDark transition-colors shrink-0">
+                  <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect>
+                    <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path>
+                  </svg>
+                  <span>Copiar Hash</span>
+                </button>
+              </div>
+
+              <!-- Validação Individual MD5 -->
+              <div class="lg:col-span-5 flex items-center">
+                <input type="text" data-expected-id="${fileEntry.id}" value="${escapeHtml(fileEntry.individualExpected)}"
+                  spellcheck="false" autocomplete="off"
+                  placeholder="Validar MD5 específico deste arquivo..."
+                  class="w-full rounded-xl bg-slate-50 dark:bg-fluent-surfaceDark border border-slate-200 dark:border-fluent-borderDark px-3 py-2 text-xs font-mono text-slate-900 dark:text-slate-100 placeholder:text-slate-400 focus:outline-none focus:ring-2 focus:ring-sky-500" />
+              </div>
+            </div>
+          ` : ''}
+
+          ${fileEntry.status === 'error' ? `
+            <p class="text-xs text-rose-500 font-medium">Erro: ${escapeHtml(fileEntry.errorMessage || 'Não foi possível ler o arquivo.')}</p>
+          ` : ''}
+        </div>
+      `;
+    }
+
+    function renderAllFiles() {
+      const emptyEl = document.getElementById('files-empty-state');
+      const listEl = document.getElementById('files-list-container');
+
+      if (state.files.length === 0) {
+        emptyEl.classList.remove('hidden');
+        listEl.classList.add('hidden');
+        listEl.innerHTML = '';
+        return;
+      }
+
+      emptyEl.classList.add('hidden');
+      listEl.classList.remove('hidden');
+      listEl.innerHTML = state.files.map(buildFileCardHTML).join('');
+    }
+
+    function renderFileRow(fileEntry) {
+      const existing = document.getElementById(`file-card-${fileEntry.id}`);
+      if (!existing) {
+        renderAllFiles();
+        return;
+      }
+      const wrapper = document.createElement('div');
+      wrapper.innerHTML = buildFileCardHTML(fileEntry).trim();
+      existing.replaceWith(wrapper.firstElementChild);
+    }
+
+    // Atualiza apenas badges e caixa dos hashes sem perder o foco dos inputs individuais
+    function refreshFilesValidationAndCase() {
+      state.files.forEach(fileEntry => {
+        const hashEl = document.getElementById(`file-hash-text-${fileEntry.id}`);
+        if (hashEl && fileEntry.hash) {
+          const formatted = formatHashCase(fileEntry.hash);
+          hashEl.textContent = formatted;
+          hashEl.title = formatted;
+        }
+
+        const badgeEl = document.getElementById(`file-badge-${fileEntry.id}`);
+        const cardEl = document.getElementById(`file-card-${fileEntry.id}`);
+        if (badgeEl && cardEl) {
+          const validation = evaluateFileValidation(fileEntry);
+          badgeEl.innerHTML = getValidationBadgeHTML(validation);
+          cardEl.classList.remove(
+            'border-slate-200', 'dark:border-fluent-borderDark',
+            'border-emerald-500/50', 'dark:border-emerald-500/40',
+            'border-rose-500/50', 'dark:border-rose-500/40'
+          );
+          if (validation.state === 'valid') {
+            cardEl.classList.add('border-emerald-500/50', 'dark:border-emerald-500/40');
+          } else if (validation.state === 'invalid') {
+            cardEl.classList.add('border-rose-500/50', 'dark:border-rose-500/40');
+          } else {
+            cardEl.classList.add('border-slate-200', 'dark:border-fluent-borderDark');
+          }
+        }
+      });
+    }
+
+    function updateFilesToolbarState() {
+      const total = state.files.length;
+      const done = state.files.filter(f => f.status === 'done').length;
+
+      document.getElementById('btn-clear-files').disabled = total === 0;
+
+      const summaryEl = document.getElementById('files-summary');
+      if (total > 0) {
+        summaryEl.classList.remove('hidden');
+        document.getElementById('count-total').textContent = total;
+        document.getElementById('count-done').textContent = done;
+      } else {
+        summaryEl.classList.add('hidden');
+      }
+    }
+
+    // Escapa caracteres especiais XML para geração do content.xml no formato ODS
+    function xmlEscape(value) {
+      const str = value === null || value === undefined ? '' : String(value);
+      return str
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;')
+        .replace(/'/g, '&apos;');
+    }
+
+    /**
+     * Calcula CRC-32 (IEEE 802.3) necessário para o empacotamento ZIP padrão do arquivo .ods
+     */
+    const CRC32_TABLE = (() => {
+      const table = new Uint32Array(256);
+      for (let i = 0; i < 256; i++) {
+        let c = i;
+        for (let k = 0; k < 8; k++) {
+          c = (c & 1) ? (0xedb88320 ^ (c >>> 1)) : (c >>> 1);
+        }
+        table[i] = c >>> 0;
+      }
+      return table;
+    })();
+
+    function computeCRC32(uint8Array) {
+      let crc = 0xffffffff;
+      for (let i = 0; i < uint8Array.length; i++) {
+        crc = CRC32_TABLE[(crc ^ uint8Array[i]) & 0xff] ^ (crc >>> 8);
+      }
+      return (crc ^ 0xffffffff) >>> 0;
+    }
+
+    /**
+     * Empacotador ZIP STORE (sem compressão) conforme especificação OASIS OpenDocument (.ods):
+     * O primeiro arquivo ("mimetype") deve ser armazenado sem compressão e sem extra fields.
+     */
+    function buildOdsZipBlob(files) {
+      const encoder = new TextEncoder();
+      const localParts = [];
+      const centralParts = [];
+      let offset = 0;
+
+      for (const file of files) {
+        const nameBytes = encoder.encode(file.name);
+        const dataBytes = file.data instanceof Uint8Array ? file.data : encoder.encode(file.data);
+        const crc = computeCRC32(dataBytes);
+        const size = dataBytes.length;
+
+        // Local File Header (30 bytes + nome)
+        const localHeader = new Uint8Array(30 + nameBytes.length);
+        const lView = new DataView(localHeader.buffer);
+        lView.setUint32(0, 0x04034b50, true); // Local file header signature
+        lView.setUint16(4, 20, true);         // Version needed to extract (2.0)
+        lView.setUint16(6, 0x0800, true);     // UTF-8 filename flag
+        lView.setUint16(8, 0, true);          // Compression method: 0 (STORE)
+        lView.setUint16(10, 0, true);         // Last mod file time
+        lView.setUint16(12, 0x0021, true);    // Last mod file date
+        lView.setUint32(14, crc, true);       // CRC-32
+        lView.setUint32(18, size, true);      // Compressed size
+        lView.setUint32(22, size, true);      // Uncompressed size
+        lView.setUint16(26, nameBytes.length, true); // File name length
+        lView.setUint16(28, 0, true);         // Extra field length
+        localHeader.set(nameBytes, 30);
+
+        localParts.push(localHeader, dataBytes);
+
+        // Central Directory File Header (46 bytes + nome)
+        const centralHeader = new Uint8Array(46 + nameBytes.length);
+        const cView = new DataView(centralHeader.buffer);
+        cView.setUint32(0, 0x02014b50, true); // Central directory signature
+        cView.setUint16(4, 20, true);         // Version made by
+        cView.setUint16(6, 20, true);         // Version needed to extract
+        cView.setUint16(8, 0x0800, true);     // UTF-8 filename flag
+        cView.setUint16(10, 0, true);         // Compression method: 0 (STORE)
+        cView.setUint16(12, 0, true);         // Last mod file time
+        cView.setUint16(14, 0x0021, true);    // Last mod file date
+        cView.setUint32(16, crc, true);       // CRC-32
+        cView.setUint32(20, size, true);      // Compressed size
+        cView.setUint32(24, size, true);      // Uncompressed size
+        cView.setUint16(28, nameBytes.length, true); // File name length
+        cView.setUint16(30, 0, true);         // Extra field length
+        cView.setUint16(32, 0, true);         // File comment length
+        cView.setUint16(34, 0, true);         // Disk number start
+        cView.setUint16(36, 0, true);         // Internal file attributes
+        cView.setUint32(38, 0, true);         // External file attributes
+        cView.setUint32(42, offset, true);    // Relative offset of local header
+        centralHeader.set(nameBytes, 46);
+
+        centralParts.push(centralHeader);
+        offset += localHeader.length + dataBytes.length;
+      }
+
+      const centralDirOffset = offset;
+      let centralDirSize = 0;
+      for (const cp of centralParts) {
+        centralDirSize += cp.length;
+      }
+
+      // End of Central Directory Record (22 bytes)
+      const eocd = new Uint8Array(22);
+      const eView = new DataView(eocd.buffer);
+      eView.setUint32(0, 0x06054b50, true); // EOCD signature
+      eView.setUint16(4, 0, true);          // Number of this disk
+      eView.setUint16(6, 0, true);          // Disk where central directory starts
+      eView.setUint16(8, files.length, true);  // Total entries on this disk
+      eView.setUint16(10, files.length, true); // Total entries
+      eView.setUint32(12, centralDirSize, true);   // Size of central directory
+      eView.setUint32(16, centralDirOffset, true); // Offset of start of central directory
+      eView.setUint16(20, 0, true);         // Comment length
+
+      return new Blob([...localParts, ...centralParts, eocd], {
+        type: 'application/vnd.oasis.opendocument.spreadsheet'
+      });
+    }
+
+    /**
+     * Constrói uma linha XML (<table:table-row>) para a planilha ODS
+     */
+    function buildOdsTableRow(cells, styleName = null) {
+      const cellsXml = cells.map(val => {
+        const escaped = xmlEscape(val);
+        const styleAttr = styleName ? ` table:style-name="${styleName}"` : '';
+        return `<table:table-cell${styleAttr} office:value-type="string"><text:p>${escaped}</text:p></table:table-cell>`;
+      }).join('');
+      return `<table:table-row>${cellsXml}</table:table-row>`;
+    }
+
+    /**
+     * Exporta relatório ODS (OpenDocument Spreadsheet) contendo todos os arquivos da lista (MD5) e seus status de validação.
+     */
+    function exportConsolidatedReportToODS() {
+      if (state.files.length === 0) {
+        showToast('Não há arquivos na lista para exportar no relatório.', 'warning');
+        return;
+      }
+
+      const nowStr = new Date().toLocaleString('pt-BR');
+      const headers = [
+        'Tipo',
+        'Nome do Arquivo',
+        'Tamanho',
+        'Algoritmo',
+        'Hash Calculado',
+        'Hash Esperado',
+        'Status de Validação',
+        'Data/Hora'
+      ];
+
+      const dataRows = [];
+
+      // Linhas referentes aos Arquivos (MD5)
+      state.files.forEach(f => {
+        const expectedNorm = normalizeHashInput(f.individualExpected) || normalizeHashInput(state.globalExpectedMD5);
+        const expectedFormatted = expectedNorm ? formatHashCase(expectedNorm) : '';
+        const calculatedFormatted = f.hash ? formatHashCase(f.hash) : '';
+
+        let statusText = 'Calculando...';
+        if (f.status === 'error') {
+          statusText = 'Erro na leitura';
+        } else if (f.status === 'done') {
+          if (!expectedNorm) {
+            statusText = 'Aguardando verificação';
+          } else if (f.hash.toLowerCase() === expectedNorm) {
+            statusText = 'Válido';
+          } else {
+            statusText = 'Divergente';
+          }
+        }
+
+        dataRows.push([
+          'Arquivo (MD5)',
+          f.name,
+          `${formatBytes(f.size)} (${f.size} bytes)`,
+          'MD5',
+          calculatedFormatted,
+          expectedFormatted,
+          statusText,
+          nowStr
+        ]);
+      });
+
+      const titleRowXml = buildOdsTableRow(['Hash Tool CAP/UFU — Relatório de Verificação de Integridade (MD5)', '', '', '', '', '', '', ''], 'ceTitle');
+      const headerRowXml = buildOdsTableRow(headers, 'ceHeader');
+      const bodyRowsXml = dataRows.map(r => buildOdsTableRow(r, 'ceCell')).join('');
+
+      const contentXml = `<?xml version="1.0" encoding="UTF-8"?>
+<office:document-content
+  xmlns:office="urn:oasis:names:tc:opendocument:xmlns:office:1.0"
+  xmlns:style="urn:oasis:names:tc:opendocument:xmlns:style:1.0"
+  xmlns:text="urn:oasis:names:tc:opendocument:xmlns:text:1.0"
+  xmlns:table="urn:oasis:names:tc:opendocument:xmlns:table:1.0"
+  xmlns:fo="urn:oasis:names:tc:opendocument:xmlns:xsl-fo-compatible:1.0"
+  office:version="1.2">
+  <office:automatic-styles>
+    <style:style style:name="co1" style:family="table-column">
+      <style:table-column-properties style:column-width="4.2cm"/>
+    </style:style>
+    <style:style style:name="coWide" style:family="table-column">
+      <style:table-column-properties style:column-width="8.5cm"/>
+    </style:style>
+    <style:style style:name="coHash" style:family="table-column">
+      <style:table-column-properties style:column-width="11.5cm"/>
+    </style:style>
+    <style:style style:name="ceTitle" style:family="table-cell">
+      <style:text-properties fo:font-weight="bold" fo:font-size="12pt" fo:color="#132968"/>
+    </style:style>
+    <style:style style:name="ceHeader" style:family="table-cell">
+      <style:table-cell-properties fo:background-color="#132968" fo:border="0.06pt solid #0b1942" fo:padding="0.12cm"/>
+      <style:text-properties fo:font-weight="bold" fo:color="#ffffff"/>
+    </style:style>
+    <style:style style:name="ceCell" style:family="table-cell">
+      <style:table-cell-properties fo:border="0.06pt solid #cbd5e1" fo:padding="0.10cm"/>
+    </style:style>
+  </office:automatic-styles>
+  <office:body>
+    <office:spreadsheet>
+      <table:table table:name="Relatório Hashes CAP-UFU">
+        <table:table-column table:style-name="co1"/>
+        <table:table-column table:style-name="coWide"/>
+        <table:table-column table:style-name="co1"/>
+        <table:table-column table:style-name="co1"/>
+        <table:table-column table:style-name="coHash"/>
+        <table:table-column table:style-name="coHash"/>
+        <table:table-column table:style-name="co1"/>
+        <table:table-column table:style-name="co1"/>
+        ${titleRowXml}
+        ${headerRowXml}
+        ${bodyRowsXml}
+      </table:table>
+    </office:spreadsheet>
+  </office:body>
+</office:document-content>`;
+
+      const manifestXml = `<?xml version="1.0" encoding="UTF-8"?>
+<manifest:manifest xmlns:manifest="urn:oasis:names:tc:opendocument:xmlns:manifest:1.0" manifest:version="1.2">
+  <manifest:file-entry manifest:full-path="/" manifest:version="1.2" manifest:media-type="application/vnd.oasis.opendocument.spreadsheet"/>
+  <manifest:file-entry manifest:full-path="content.xml" manifest:media-type="text/xml"/>
+</manifest:manifest>`;
+
+      const blob = buildOdsZipBlob([
+        { name: 'mimetype', data: 'application/vnd.oasis.opendocument.spreadsheet' },
+        { name: 'content.xml', data: contentXml },
+        { name: 'META-INF/manifest.xml', data: manifestXml }
+      ]);
+
+      const url = URL.createObjectURL(blob);
+      const link = document.createElement('a');
+      const timestamp = new Date().toISOString().slice(0, 19).replace(/[:T]/g, '-');
+      link.href = url;
+      link.download = `relatorio-hash-tool-cap-ufu-${timestamp}.ods`;
+      document.body.appendChild(link);
+      link.click();
+      document.body.removeChild(link);
+      URL.revokeObjectURL(url);
+
+      showToast('Relatório (MD5) exportado em .ODS com sucesso!', 'success');
+    }
+
+    /**
+     * =========================================================================
+     * INICIALIZAÇÃO E EVENT LISTENERS
+     * =========================================================================
+     */
+    window.addEventListener('DOMContentLoaded', () => {
+      // 1. Alternador de Maiúsculas / Minúsculas
+      const btnLower = document.getElementById('btn-lower');
+      const btnUpper = document.getElementById('btn-upper');
+
+      function setCasePreference(isUpper) {
+        state.uppercase = isUpper;
+        const activeClasses = ['bg-white', 'dark:bg-fluent-cardDark', 'text-cap-navy', 'dark:text-fluent-accentLight', 'shadow-sm'];
+        const inactiveClasses = ['text-slate-600', 'dark:text-slate-400'];
+
+        if (isUpper) {
+          btnUpper.classList.add(...activeClasses);
+          btnUpper.classList.remove(...inactiveClasses);
+          btnLower.classList.remove(...activeClasses);
+          btnLower.classList.add(...inactiveClasses);
+        } else {
+          btnLower.classList.add(...activeClasses);
+          btnLower.classList.remove(...inactiveClasses);
+          btnUpper.classList.remove(...activeClasses);
+          btnUpper.classList.add(...inactiveClasses);
+        }
+
+        refreshFilesValidationAndCase();
+      }
+
+      btnLower.addEventListener('click', () => setCasePreference(false));
+      btnUpper.addEventListener('click', () => setCasePreference(true));
+
+      // 2. Alternador de Tema Claro / Escuro
+      document.getElementById('btn-theme').addEventListener('click', () => {
+        document.documentElement.classList.toggle('dark');
+      });
+
+      // 3. Drag and Drop e Seleção de Arquivos
+      const dropZone = document.getElementById('drop-zone');
+      const fileInput = document.getElementById('file-input');
+
+      dropZone.addEventListener('click', () => fileInput.click());
+      dropZone.addEventListener('keydown', (e) => {
+        if (e.key === 'Enter' || e.key === ' ') {
+          e.preventDefault();
+          fileInput.click();
+        }
+      });
+
+      fileInput.addEventListener('change', (e) => {
+        handleFilesAdded(e.target.files);
+        fileInput.value = '';
+      });
+
+      ['dragenter', 'dragover'].forEach(evtName => {
+        dropZone.addEventListener(evtName, (e) => {
+          e.preventDefault();
+          e.stopPropagation();
+          dropZone.classList.add('border-sky-500', 'bg-sky-50/70', 'dark:bg-sky-950/25');
+        });
+      });
+
+      ['dragleave', 'drop'].forEach(evtName => {
+        dropZone.addEventListener(evtName, (e) => {
+          e.preventDefault();
+          e.stopPropagation();
+          dropZone.classList.remove('border-sky-500', 'bg-sky-50/70', 'dark:bg-sky-950/25');
+        });
+      });
+
+      dropZone.addEventListener('drop', (e) => {
+        if (e.dataTransfer && e.dataTransfer.files) {
+          handleFilesAdded(e.dataTransfer.files);
+        }
+      });
+
+      // 4. Campo Global de Validação MD5 e Ações da Lista
+      const globalMd5Input = document.getElementById('global-md5-expected');
+      const btnClearGlobalMd5 = document.getElementById('btn-clear-global-md5');
+
+      globalMd5Input.addEventListener('input', () => {
+        state.globalExpectedMD5 = globalMd5Input.value;
+        btnClearGlobalMd5.classList.toggle('hidden', !globalMd5Input.value);
+        refreshFilesValidationAndCase();
+      });
+
+      btnClearGlobalMd5.addEventListener('click', () => {
+        globalMd5Input.value = '';
+        state.globalExpectedMD5 = '';
+        btnClearGlobalMd5.classList.add('hidden');
+        refreshFilesValidationAndCase();
+      });
+
+      document.getElementById('btn-clear-files').addEventListener('click', () => {
+        state.files = [];
+        renderAllFiles();
+        updateFilesToolbarState();
+      });
+
+      document.getElementById('btn-export-ods').addEventListener('click', exportConsolidatedReportToODS);
+
+      // Delegação de eventos na lista de arquivos (Copiar, Remover, Validação Individual)
+      const filesListContainer = document.getElementById('files-list-container');
+
+      filesListContainer.addEventListener('click', (e) => {
+        const copyBtn = e.target.closest('[data-copy-id]');
+        if (copyBtn) {
+          const id = Number(copyBtn.getAttribute('data-copy-id'));
+          const entry = state.files.find(f => f.id === id);
+          if (entry && entry.hash) {
+            copyTextToClipboard(formatHashCase(entry.hash), copyBtn);
+          }
+          return;
+        }
+
+        const removeBtn = e.target.closest('[data-remove-id]');
+        if (removeBtn) {
+          const id = Number(removeBtn.getAttribute('data-remove-id'));
+          state.files = state.files.filter(f => f.id !== id);
+          renderAllFiles();
+          updateFilesToolbarState();
+        }
+      });
+
+      filesListContainer.addEventListener('input', (e) => {
+        const expectedInput = e.target.closest('[data-expected-id]');
+        if (expectedInput) {
+          const id = Number(expectedInput.getAttribute('data-expected-id'));
+          const entry = state.files.find(f => f.id === id);
+          if (entry) {
+            entry.individualExpected = expectedInput.value;
+            refreshFilesValidationAndCase();
+          }
+        }
+      });
+    });
+  </script>
+</body>
+</html>
