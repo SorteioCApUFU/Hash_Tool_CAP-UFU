@@ -72,6 +72,10 @@ Os hashes MD5 gerados por esta ferramenta seguem rigorosamente a especificação
 
 ---
 
-## Licença
+## 👥 Equipe e Créditos
 
-Desenvolvido para uso institucional no âmbito do **Colégio de Aplicação da Universidade Federal de Uberlândia (CAP/UFU)**. Consulte o repositório para informações adicionais de licenciamento.
+Desenvolvido para uso institucional no âmbito do **Colégio de Aplicação da Universidade Federal de Uberlândia (CAP/UFU)** — Uberlândia/MG.
+
+* **Desenvolvimento:**
+
+  * Edson Silva de Lima
