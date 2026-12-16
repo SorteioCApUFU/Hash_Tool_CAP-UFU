@@ -1,6 +1,6 @@
 # Hash Tool CAP/UFU
 
-Aplicativo web em arquivo único (`hash-tool-br.html`) para geração e validação de hashes **MD5** de arquivos e **SHA-256** de textos, com interface em português brasileiro e identidade visual do **Colégio de Aplicação da Universidade Federal de Uberlândia (CAP/UFU)** voltada a processos de auditoria e integridade (como sorteios públicos).
+Aplicativo web em arquivo único (`hash-tool-br.html`) para geração e validação de hashes **MD5** de arquivos, com interface em português brasileiro e identidade visual do **Colégio de Aplicação da Universidade Federal de Uberlândia (CAP/UFU)** voltada a processos de auditoria e integridade (como sorteios públicos).
 
 Todo o processamento ocorre **100% localmente no navegador**, sem envio de arquivos ou textos para servidores externos.
 
